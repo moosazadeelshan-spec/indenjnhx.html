@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elshan | برنامه‌نویس خلاق</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* استایل‌های پایه */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #0f0f1a;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* افکت RGB در کناره‌ها */
+        .rgb-border {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .rgb-border::before, .rgb-border::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, 
+                #ff0080, #ff8c00, #40e0d0, #20b2aa, 
+                #9370db, #ff0080);
+            background-size: 400% 400%;
+            animation: rgbAnimation 8s ease infinite;
+        }
+        
+        .rgb-border::before {
+            top: 0;
+        }
+        
+        .rgb-border::after {
+            bottom: 0;
+        }
+        
+        .rgb-border-left, .rgb-border-right {
+            position: absolute;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(0deg, 
+                #ff0080, #ff8c00, #40e0d0, #20b2aa, 
+                #9370db, #ff0080);
+            background-size: 400% 400%;
+            animation: rgbAnimation 8s ease infinite;
+        }
+        
+        .rgb-border-left {
+            left: 0;
+        }
+        
+        .rgb-border-right {
+            right: 0;
+        }
+        
+        @keyframes rgbAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* استایل هدر */
+        header {
+            text-align: center;
+            padding: 80px 0 40px;
+            position: relative;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1520&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-text {
+            text-align: center;
+            z-index: 2;
+            padding: 30px;
+        }
+        
+        .hero-text h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 0, 128, 0.5); }
+            to { text-shadow: 0 0 20px rgba(64, 224, 208, 0.7), 0 0 30px rgba(255, 140, 0, 0.5); }
+        }
+        
+        .hero-text p {
+            font-size: 1.8rem;
+            max-width: 700px;
+            margin: 0 auto;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid transparent;
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ff8c00, #40e0d0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+        }
+        
+        /* استایل بخش‌ها */
+        section {
+            background: rgba(25, 25, 40, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0);
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #ff8c00, #40e0d0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            padding-bottom: 10px;
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0);
+            border-image-slice: 1;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            background: linear-gradient(45deg, #ff0080, #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+        }
+        
+        /* استایل بخش تماس */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .contact-item:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .contact-item i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .contact-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-item a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .contact-item a:hover {
+            color: #40e0d0;
+        }
+        
+        /* استایل بخش مهارت‌ها */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .skill {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .skill:hover {
+            transform: scale(1.1);
+            border-color: #40e0d0;
+        }
+        
+        .skill:hover::before {
+            opacity: 0.2;
+        }
+        
+        /* استایل فوتر */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff0080, #ff88cc, #40e0d0);
+        }
+        
+        footer p {
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0);
+            transform: translateY(-5px);
+        }
+        
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        /* واکنش‌گرایی */
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-text p {
+                font-size: 1.3rem;
+            }
+            
+            .tagline {
+                font-size: 1.4rem;
+            }
+            
+            section {
+                padding: 25px;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* دکمه اسکرول به بالا */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #ff0080, #ff8c00);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(255, 0, 128, 0.4);
+        }
+        
+        .scroll-top.show {
+            opacity: 1;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 0, 128, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <!-- افکت RGB در کناره‌ها -->
+    <div class="rgb-border">
+        <div class="rgb-border-left"></div>
+        <div class="rgb-border-right"></div>
+    </div>
+    
+    <div class="container">
+        <header class="fade-in">
+            <div class="hero-image">
+                <div class="hero-text">
+                    <h1>Elshan</h1>
+                    <p>برنامه‌نویس خلاق و توسعه‌دهنده راه‌حل‌های نوآورانه</p>
+                </div>
+            </div>
+            
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Elshan" class="profile-img">
+            <p class="tagline">تبدیل ایده‌های بزرگ به کدهای زیبا</p>
+        </header>
+        
+        <section class="fade-in">
+            <h2>درباره من</h2>
+            <p>سلام، من <span class="highlight">الشن</span> هستم! یک برنامه‌نویس پرشور و خلاق با عشق عمیق به تکنولوژی و نوآوری. من هر روز با انرژی و انگیزه بیدار می‌شوم تا چالش‌های جدید را حل کنم و راه‌حل‌های خلاقانه خلق کنم.</p>
+            <p>تجربه من در توسعه نرم‌افزار شامل <span class="highlight">طراحی وب مدرن</span>، <span class="highlight">برنامه‌نویسی بک‌اند</span> و <span class="highlight">ایجاد رابط‌های کاربری جذاب</span> است. من عاشق کار بر روی پروژه‌هایی هستم که تأثیر مثبتی بر زندگی مردم دارند.</p>
+            <p>وقتی که پشت کامپیوتر نیستم، دوست دارم درباره آخرین ترندهای تکنولوژی مطالعه کنم، در پروژه‌های متن‌باز مشارکت داشته باشم و ایده‌های جدید خلق کنم. من معتقدم که <span class="highlight">کد زدن یک شکل از هنر است</span> و هر پروژه فرصتی برای خلق چیزی منحصر به فرد است.</p>
+            
+            <h3 style="margin-top: 40px; font-size: 1.8rem;">مهارت‌های فنی من</h3>
+            <div class="skills">
+                <div class="skill">HTML5 & CSS3</div>
+                <div class="skill">JavaScript ES6+</div>
+                <div class="skill">React & Vue.js</div>
+                <div class="skill">Node.js</div>
+                <div class="skill">Python</div>
+                <div class="skill">Git & GitHub</div>
+                <div class="skill">UI/UX Design</div>
+                <div class="skill">Responsive Design</div>
+                <div class="skill">RESTful APIs</div>
+                <div class="skill">Database Design</div>
+            </div>
+        </section>
+        
+        <section class="fade-in">
+            <h2>ارتباط با من</h2>
+            <p>اگر ایده جالبی دارید یا می‌خواهید در مورد یک پروژه احتمالی صحبت کنید، خوشحال می‌شوم از شما بشنوم. من همیشه به دنبال فرصت‌های جدید برای همکاری و ایجاد چیزهای شگفت‌انگیز هستم.</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>ایمیل مستقیم</h3>
+                    <p><a href="mailto:moosazadeelshan@gmail.com">moosazadeelshan@gmail.com</a></p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>تماس تلفنی</h3>
+                    <p><a href="tel:+981234567890">+98 123 456 7890</a></p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <h3>لینکدین</h3>
+                    <p><a href="#">Elshan LinkedIn</a></p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <h3>گیت‌هاب</h3>
+                    <p><a href="#">github.com/elshan</a></p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="fade-in">
+            <p>© 2023 تمامی حقوق محفوظ است | طراحی شده با ❤️ و کافی توسط الشن</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- دکمه اسکرول به بالا -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // اسکریپت برای انیمیشن‌های ظاهر شدن
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const scrollTopBtn = document.getElementById('scrollTop');
+            
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                fadeInObserver.observe(element);
+            });
+            
+            // نمایش/پنهان کردن دکمه اسکرول به بالا
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.add('show');
+                } else {
+                    scrollTopBtn.classList.remove('show');
+                }
+            });
+            
+            // اسکرول به بالا با کلیک روی دکمه
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
